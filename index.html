@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verdadero o Falso - Little Minds</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 0;
+            position: relative;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 800;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            flex: 1;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #667eea;
+        }
+
+        .nav-menu a:hover {
+            color: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-login {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="white" opacity="0.1"/><circle cx="80" cy="80" r="2" fill="white" opacity="0.1"/><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-title {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .page-title h1 {
+            font-size: 3em;
+            font-weight: 800;
+            text-shadow: 4px 4px 8px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .game-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .stat {
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-top: 5px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .menu h2 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .menu-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+
+        .menu-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .question-container {
+            margin: 30px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        .question-number {
+            text-align: center;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .answer-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .answer-btn {
+            padding: 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.2em;
+            transition: all 0.3s;
+        }
+
+        .answer-btn.verdadero {
+            background: #72F80F;
+            color: black;
+        }
+
+        .answer-btn.falso {
+            background: #FF6B6B;
+            color: white;
+        }
+
+        .answer-btn:hover:not(:disabled) {
+            transform: scale(1.05);
+        }
+
+        .answer-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .message {
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: 700;
+            margin: 20px 0;
+            animation: bounce 0.6s;
+        }
+
+        .success {
+            background: linear-gradient(135deg, #72F80F 0%, #00D4FF 100%);
+            color: white;
+        }
+
+        .error {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF9671 100%);
+            color: white;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .results-container {
+            text-align: center;
+        }
+
+        .final-score {
+            font-size: 2.5em;
+            color: #667eea;
+            font-weight: bold;
+            margin: 30px 0;
+        }
+
+        .score-details {
+            font-size: 1.1em;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 40px 20px;
+            margin-top: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: #f093fb;
+        }
+
+        .footer-section p {
+            font-size: 0.95em;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            background: #667eea;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.2em;
+        }
+
+        .social-links a:hover {
+            background: #f093fb;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 30px;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">🎓 Little Minds</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="#actividades">Actividades</a></li>
+                    <li><a href="#ayuda">Ayuda</a></li>
+                    <li><a href="#inscribirse">Inscribirse</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-login">Regístrate Ya</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="page-title">
+            <h1>✅ Verdadero o Falso 🎮</h1>
+            <p>Demuestra tu conocimiento respondiendo 50 preguntas</p>
+        </div>
+
+        <div class="game-container" id="gameContainer">
+            <div class="game-stats">
+                <div class="stat">
+                    <div>✅ Correctas</div>
+                    <div class="stat-value" id="correct">0</div>
+                </div>
+                <div class="stat">
+                    <div>❌ Incorrectas</div>
+                    <div class="stat-value" id="incorrect">0</div>
+                </div>
+                <div class="stat">
+                    <div>📊 Porcentaje</div>
+                    <div class="stat-value" id="percentage">0%</div>
+                </div>
+            </div>
+
+            <div id="menuSection" class="menu">
+                <h2>Verdadero o Falso</h2>
+                <p style="text-align: center; color: #667eea; margin-bottom: 20px;">50 preguntas para poner a prueba tu conocimiento</p>
+                <button class="menu-button" onclick="startGame()">🚀 Comenzar Juego</button>
+            </div>
+
+            <div id="gameSection" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="question-number" id="questionNumber"></div>
+                <div class="question-container">
+                    <div class="question-text" id="questionText"></div>
+                    <div class="answer-buttons">
+                        <button class="answer-btn verdadero" id="verdaderoBtn" onclick="answerQuestion(true)">✅ Verdadero</button>
+                        <button class="answer-btn falso" id="falsoBtn" onclick="answerQuestion(false)">❌ Falso</button>
+                    </div>
+                </div>
+                <div id="messageSection"></div>
+                <button class="btn" id="nextBtn" onclick="nextQuestion()" style="width: 100%; display: none; margin-top: 20px;">Siguiente →</button>
+            </div>
+
+            <div id="resultsSection" style="display: none;">
+                <div class="results-container">
+                    <h2 style="color: #667eea; margin-bottom: 20px;">🎉 ¡Juego Finalizado!</h2>
+                    <div class="final-score" id="finalScore"></div>
+                    <div class="score-details">
+                        <p id="scoreDetail"></p>
+                    </div>
+                    <div class="action-buttons" style="margin-top: 30px;">
+                        <button class="btn" onclick="startGame()">🔄 Jugar de Nuevo</button>
+                        <button class="btn" onclick="backToMenu()">← Volver</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>© 2025 Little Minds by Ander Solutions</h3>
+                <p>Todos los derechos reservados. Educación divertida para niños.</p>
+            </div>
+            <div class="footer-section">
+                <h3>¡Síguenos!</h3>
+                <p>Conecta con nosotros en redes sociales</p>
+                <div class="social-links">
+                    <a href="#" title="Facebook">f</a>
+                    <a href="#" title="Twitter">𝕏</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="YouTube">▶</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>¿Te gusta Little Minds? Apóyanos 💛</h3>
+                <p></p>
+                <form action="https://www.paypal.com/donate" method="post" target="_top">
+                    <input type="hidden" name="hosted_button_id" value="R4JXX58A5S7FW" />
+                    <input type="image" src="https://pics.paypal.com/00/s/OTUxMmIxOGItYzY1MS00NWVlLWI0ZDMtODhiYzNkMTFkZjY5/file.PNG" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donar con el botón PayPal" />
+                    <img alt="" border="0" src="https://www.paypal.com/es_MX/i/scr/pixel.gif" width="1" height="1" />
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Little Minds © 2024 | Diseñado con ❤️ para la educación infantil</p>
+        </div>
+    </footer>
+
+    <script>
+        const questions = [
+            { text: "La capital de Francia es París", answer: true },
+            { text: "El agua hierve a 90 grados Celsius", answer: false },
+            { text: "Los pájaros tienen pulmones", answer: true },
+            { text: "La Tierra es cuadrada", answer: false },
+            { text: "Los peces respiran aire", answer: false },
+            { text: "El Sol es una estrella", answer: true },
+            { text: "Los dinosaurios todavía viven en la Tierra", answer: false },
+            { text: "La Luna orbita alrededor de la Tierra", answer: true },
+            { text: "2 + 2 = 5", answer: false },
+            { text: "Los gatos tienen 4 patas", answer: true },
+            { text: "El hielo es más caliente que el fuego", answer: false },
+            { text: "Las plantas necesitan luz solar para vivir", answer: true },
+            { text: "Los elefantes pueden volar", answer: false },
+            { text: "El corazón bombea sangre", answer: true },
+            { text: "La nieve es de color rojo", answer: false },
+            { text: "Los murciélagos son ciegos", answer: false },
+            { text: "La gravedad hace que las cosas caigan hacia abajo", answer: true },
+            { text: "Una semana tiene 8 días", answer: false },
+            { text: "Los pinguinos viven en el Ártico", answer: false },
+            { text: "Las hormigas son insectos", answer: true },
+            { text: "El oxígeno es invisible", answer: true },
+            { text: "Los gatos pueden nadar", answer: true },
+            { text: "La Antártida es el lugar más caluroso de la Tierra", answer: false },
+            { text: "Las abejas hacen miel", answer: true },
+            { text: "El arco iris tiene 12 colores", answer: false },
+            { text: "Los delfines son peces", answer: false },
+            { text: "Una hora tiene 60 minutos", answer: true },
+            { text: "Los pájaros tienen dientes", answer: false },
+            { text: "El carbón es de color blanco", answer: false },
+            { text: "Los perros tienen un sentido del olfato muy desarrollado", answer: true },
+            { text: "La Luna brilla con luz propia", answer: false },
+            { text: "Los árboles producen oxígeno", answer: true },
+            { text: "El hierro es más pesado que el algodón", answer: true },
+            { text: "Los peces tienen branquias para respirar", answer: true },
+            { text: "La Tierra gira alrededor del Sol", answer: true },
+            { text: "Los reptiles tienen sangre caliente", answer: false },
+            { text: "Las flores son plantas", answer: true },
+            { text: "El hielo flota en el agua", answer: true },
+            { text: "Los pájaros tienen plumas", answer: true },
+            { text: "El fuego es un elemento", answer: false },
+            { text: "Las ballenas son mamíferos", answer: true },
+            { text: "El vidrio es transparente", answer: true },
+            { text: "Los insectos tienen 6 patas", answer: true },
+            { text: "La velocidad de la luz es mayor que la del sonido", answer: true },
+            { text: "El océano está hecho de agua dulce", answer: false },
+            { text: "Los pingüinos pueden volar", answer: false },
+            { text: "El hierro es un metal", answer: true },
+            { text: "Los gusanos tienen columna vertebral", answer: false },
+            { text: "La fotosíntesis es el proceso por el cual las plantas crean alimento", answer: true },
+            { text: "El mercurio es líquido a temperatura ambiente", answer: true }
+        ];
+
+        let game = {
+            currentQuestion: 0,
+            score: { correct: 0, incorrect: 0 },
+            answered: false
+        };
+
+        function startGame() {
+            game.currentQuestion = 0;
+            game.score = { correct: 0, incorrect: 0 };
+            game.answered = false;
+            
+            document.getElementById('menuSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('gameSection').style.display = 'block';
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (game.currentQuestion >= questions.length) {
+                showResults();
+                return;
+            }
+
+            game.answered = false;
+            const question = questions[game.currentQuestion];
+            
+            document.getElementById('questionNumber').textContent = `Pregunta ${game.currentQuestion + 1} de ${questions.length}`;
+            document.getElementById('questionText').textContent = question.text;
+            document.getElementById('messageSection').innerHTML = '';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('verdaderoBtn').disabled = false;
+            document.getElementById('falsoBtn').disabled = false;
+            
+            const progress = ((game.currentQuestion) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function answerQuestion(answer) {
+            if (game.answered) return;
+            
+            game.answered = true;
+            const question = questions[game.currentQuestion];
+            const isCorrect = answer === question.answer;
+            
+            if (isCorrect) {
+                game.score.correct++;
+                document.getElementById('messageSection').innerHTML = '<div class="message success">¡Correcto! ✅</div>';
+            } else {
+                game.score.incorrect++;
+                document.getElementById('messageSection').innerHTML = '<div class="message error">¡Incorrecto! ❌</div>';
+            }
+            
+            document.getElementById('verdaderoBtn').disabled = true;
+            document.getElementById('falsoBtn').disabled = true;
+            document.getElementById('nextBtn').style.display = 'block';
+            
+            updateStats();
+        }
+
+        function nextQuestion() {
+            game.currentQuestion++;
+            loadQuestion();
+        }
+
+        function updateStats() {
+            const total = game.score.correct + game.score.incorrect;
+            const percentage = total > 0 ? Math.round((game.score.correct / total) * 100) : 0;
+            
+            document.getElementById('correct').textContent = game.score.correct;
+            document.getElementById('incorrect').textContent = game.score.incorrect;
+            document.getElementById('percentage').textContent = percentage + '%';
+        }
+
+        function showResults() {
+            document.getElementById('gameSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'block';
+            
+            const percentage = Math.round((game.score.correct / questions.length) * 100);
+            document.getElementById('finalScore').textContent = `${game.score.correct}/50`;
+            document.getElementById('scoreDetail').textContent = `Respondiste correctamente ${game.score.correct} de 50 preguntas (${percentage}%)`;
+        }
+
+        function backToMenu() {
+            document.getElementById('gameSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('menuSection').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
